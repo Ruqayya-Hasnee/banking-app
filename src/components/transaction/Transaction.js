@@ -30,11 +30,11 @@ const Transaction = (props) => {
 
     const accounts = JSON.parse(localStorage.getItem("accounts"));
     const selectedAccountIndex = accounts.findIndex((acc) => {
-      return acc.id == params.accountId;
+      return acc.id === params.accountId;
     });
     if (selectedAccountIndex < 0) return alert("Account not found");
     const selectedAccountBalance = accounts[selectedAccountIndex].amount;
-    if (props.type == "DEPOSIT") {
+    if (props.type === "DEPOSIT") {
       accounts[selectedAccountIndex].amount =
         selectedAccountBalance + Number(amount);
     } else {
